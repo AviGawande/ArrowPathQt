@@ -254,30 +254,6 @@ ApplicationWindow {
                 GradientStop { position: 1.0; color: "#607d8b" }
             }
         }
-        // flanges
-        Rectangle {
-            x: 28 * diagram.u; y: 88 * diagram.u
-            width: 8 * diagram.u; height: 66 * diagram.u
-            color: "#546e7a"; border.color: "#b0bec5"
-        }
-        Rectangle {
-            x: 276 * diagram.u; y: 88 * diagram.u
-            width: 8 * diagram.u; height: 66 * diagram.u
-            color: "#546e7a"; border.color: "#b0bec5"
-        }
-        // domes
-        Rectangle {
-            x: 36 * diagram.u; y: 100 * diagram.u
-            width: 16 * diagram.u; height: 42 * diagram.u
-            radius: 8 * diagram.u
-            color: "#455a64"
-        }
-        Rectangle {
-            x: 260 * diagram.u; y: 100 * diagram.u
-            width: 16 * diagram.u; height: 42 * diagram.u
-            radius: 8 * diagram.u
-            color: "#455a64"
-        }
 
         // status text inside the tube
         Tag {

@@ -1,0 +1,7 @@
+module BlueTube
+typeinfo appBlueTube.qmltypes
+prefer :/qt/qml/BlueTube/
+Main 1.0 Main.qml
+BlueTubeLayout 1.0 BlueTubeLayout.qml
+depends QtQuick
+

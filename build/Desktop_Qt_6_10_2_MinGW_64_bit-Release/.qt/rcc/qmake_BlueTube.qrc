@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/BlueTube">
+    <file alias="qmldir">D:/projects/qtcreator/BlueTube/build/Desktop_Qt_6_10_2_MinGW_64_bit-Release/BlueTube/qmldir</file>
+  </qresource>
+</RCC>
+

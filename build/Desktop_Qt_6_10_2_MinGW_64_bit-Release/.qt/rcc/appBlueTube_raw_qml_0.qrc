@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/qt/qml/BlueTube/">
+    <file alias="Main.qml">D:/projects/qtcreator/BlueTube/Main.qml</file>
+    <file alias="BlueTubeLayout.qml">D:/projects/qtcreator/BlueTube/BlueTubeLayout.qml</file>
+  </qresource>
+</RCC>
+

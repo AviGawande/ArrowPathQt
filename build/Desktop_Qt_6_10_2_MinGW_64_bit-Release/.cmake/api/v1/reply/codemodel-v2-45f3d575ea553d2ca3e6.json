@@ -1,0 +1,205 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Release-c4628a16f6b84e4bfb5d.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16
+					]
+				}
+			],
+			"name" : "Release",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "BlueTube",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_aotstats-Release-f124f07248c0017079c0.json",
+					"name" : "all_aotstats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint-Release-569b7362ff8f49ad3437.json",
+					"name" : "all_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_json-Release-6bb44e765052016597d5.json",
+					"name" : "all_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_module-Release-1e8178b42aecdb771234.json",
+					"name" : "all_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmltyperegistrations::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmltyperegistrations-Release-9f4cc27aa2a8fea769a9.json",
+					"name" : "all_qmltyperegistrations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube-Release-0439ce636647fd6590a2.json",
+					"name" : "appBlueTube",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_autogen-Release-1e2c673300c37f02db82.json",
+					"name" : "appBlueTube_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_autogen_timestamp_deps-Release-1f7bbda8a4c208f04ef4.json",
+					"name" : "appBlueTube_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_copy_qml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_copy_qml-Release-9b9f188db5d1aed3de3d.json",
+					"name" : "appBlueTube_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_copy_res::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_copy_res-Release-eae1c8be4a79de526a75.json",
+					"name" : "appBlueTube_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_qmlimportscan-Release-2455d9ef5d108f47ffe3.json",
+					"name" : "appBlueTube_qmlimportscan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_qmllint-Release-7cddb3dc36734a845ff8.json",
+					"name" : "appBlueTube_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_qmllint_json-Release-69ea619d7cb832c1d24d.json",
+					"name" : "appBlueTube_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_qmllint_module-Release-88762405a5e2ff1a67bf.json",
+					"name" : "appBlueTube_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "appBlueTube_qmltyperegistration::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-appBlueTube_qmltyperegistration-Release-0b5c5fbc10cde8a764ec.json",
+					"name" : "appBlueTube_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "generate_qmlls_build_ini_file::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-generate_qmlls_build_ini_file-Release-0c1b9d2f5a4cfe7730e4.json",
+					"name" : "generate_qmlls_build_ini_file",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_appBlueTube_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_appBlueTube_aotstats_target-Release-cfd3adcc6776614209b8.json",
+					"name" : "module_appBlueTube_aotstats_target",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/projects/qtcreator/BlueTube/build/Desktop_Qt_6_10_2_MinGW_64_bit-Release",
+		"source" : "D:/projects/qtcreator/BlueTube"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
