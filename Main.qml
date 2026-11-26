@@ -1,10 +1,3 @@
-// Standalone demo: tube + pipes, valves, arrows, dots and labels from the sketch.
-// Requires Qt 5.15+ (inline components) - works on Qt 6 too.
-//
-// Run with:   qml TubeDiagramDemo.qml        (Qt 6)
-//             qmlscene TubeDiagramDemo.qml   (Qt 5.15)
-// or paste into the main.qml of a new Qt Quick Application.
-
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 
@@ -14,13 +7,9 @@ ApplicationWindow {
     width: 400
     height: 400
     color: "#1e1e1e"
-    title: "Machine Tube Diagram"
+    title: "Machine Diagram"
 
-    // ===============================================================
-    // SMALL BUILDING BLOCKS
-    // ===============================================================
-
-    // ---- Tag: label text -------------------------------------------
+    //  Tag: label text
     component Tag: Text {
         property real u: 1
         color: "#cfd8dc"
@@ -28,7 +17,7 @@ ApplicationWindow {
         font.bold: true
     }
 
-    // ---- Pipe: axis-aligned line between two points ----------------
+    //  Pipe: axis-aligned line between two points
     component Pipe: Rectangle {
         id: pipe
         property real u: 1
@@ -47,7 +36,7 @@ ApplicationWindow {
         height: horizontal ? t : Math.abs(y2 - y1) * u + t
     }
 
-    // ---- Valve: two triangles touching at the tip ------------------
+    //  Valve: two triangles touching at the tip
     component Valve: Item {
         id: valve
         property real u: 1
@@ -105,7 +94,7 @@ ApplicationWindow {
         }
     }
 
-    // ---- FlowArrow: stem + triangular head -------------------------
+    // FlowArrow: stem + triangular head
     component FlowArrow: Item {
         id: arrow
         property real u: 1
@@ -167,7 +156,7 @@ ApplicationWindow {
         }
     }
 
-    // ---- Dot: filled connection point ------------------------------
+    // Dot: filled connection point
     component Dot: Rectangle {
         id: dot
         property real u: 1
@@ -197,9 +186,6 @@ ApplicationWindow {
         }
     }
 
-    // ===============================================================
-    // THE TUBE DIAGRAM  (design space 420 x 304, scales with width)
-    // ===============================================================
     component TubeDiagram: Item {
         id: diagram
 
@@ -222,7 +208,7 @@ ApplicationWindow {
             border.color: "#505050"
         }
 
-        // ---------------- PIPES ----------------
+        //  PIPES
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 150; y1: 70;  x2: 360; y2: 70 }   // header
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 172; y1: 70;  x2: 172; y2: 96 }   // header -> tube
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 196; y1: 46;  x2: 196; y2: 70 }   // AGG stem
@@ -235,12 +221,16 @@ ApplicationWindow {
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 50;  y1: 146; x2: 50;  y2: 214 }  // mTV stem
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 244; y1: 146; x2: 244; y2: 214 }  // ADV stem
 
+        // horizontal CR pipe
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 284; y1: 90;  x2: 306; y2: 90 }   // CR/TR bracket
+        // vertical CR Pipe
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 306; y1: 90;  x2: 306; y2: 122 }  // CR
+        // vertical TR Pipe
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 306; y1: 134; x2: 306; y2: 180 }  // TR
+        // horizontal TR Pipe
         Pipe { u: diagram.u; color: diagram.pipeColor; x1: 306; y1: 180; x2: 282; y2: 180 }  // to ADV
 
-        // ---------------- TUBE ----------------
+        //TUBE
         Rectangle {
             x: 36 * diagram.u
             y: 96 * diagram.u
@@ -248,32 +238,27 @@ ApplicationWindow {
             height: 50 * diagram.u
             border.color: "#b0bec5"
             border.width: Math.max(1, 1.5 * diagram.u)
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: "#78909c" }
-                GradientStop { position: 0.5; color: "#cfd8dc" }
-                GradientStop { position: 1.0; color: "#607d8b" }
+            color:"steelblue"
+            // image to be displayed here
+            Image{
+                id:img1
+                source:""
+                fillMode:Image.PreserveAspectFit
             }
-        }
-
-        // status text inside the tube
-        Tag {
-            u: diagram.u
-            text: diagram.status
-            color: "#102027"
-            font.pixelSize: 11 * diagram.u
-            x: 156 * diagram.u - width / 2
-            y: 121 * diagram.u - height / 2
         }
 
         // GSM marker
         Rectangle {
             x: 111 * diagram.u; y: 88 * diagram.u
-            width: 3 * diagram.u; height: 16 * diagram.u
+            width: 3 * diagram.u
+            height: 16 * diagram.u
             color: diagram.valveColor
         }
-        Tag { u: diagram.u; text: "GSM"; x: 80 * diagram.u; y: 90 * diagram.u }
 
-        // ---------------- BASE ----------------
+        // GSM Label
+        Tag { u: diagram.u; text: "GSM"; x: 80 * diagram.u; y: 80 * diagram.u }
+
+        // BASE
         Rectangle {
             x: 30 * diagram.u; y: 232 * diagram.u
             width: 362 * diagram.u; height: 48 * diagram.u
@@ -282,6 +267,7 @@ ApplicationWindow {
             border.width: Math.max(1, 1.5 * diagram.u)
         }
 
+        // slanting lines in the bottom rectangle
         Canvas {
             x: 30 * diagram.u; y: 232 * diagram.u
             width: 362 * diagram.u; height: 18 * diagram.u
@@ -303,25 +289,19 @@ ApplicationWindow {
         }
 
         Pipe { u: diagram.u; color: diagram.pipeColor; thickness: 1.5; x1: 30;  y1: 250; x2: 392; y2: 250 }
-        Pipe { u: diagram.u; color: diagram.pipeColor; thickness: 1.5; x1: 360; y1: 250; x2: 360; y2: 280 }
 
         Tag { u: diagram.u; text: "Beach Body"; x: 36 * diagram.u;  y: 216 * diagram.u }
         Tag { u: diagram.u; text: "NO FUND";    x: 190 * diagram.u; y: 216 * diagram.u }
         Tag { u: diagram.u; text: "TOM";        x: 215 * diagram.u; y: 258 * diagram.u }
 
-        // ---------------- ARROWS ----------------
-        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 54;  y0: 6;   length: 32; direction: "down"; label: "SVV" }
+        //  ARROWS
+        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 54;  y0: 12;   length: 32; direction: "down"; label: "SVV" }
         FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 54;  y0: 44;  length: 52; direction: "up";   label: "MTS" }
 
-        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 150; y0: 6;   length: 32; direction: "down"; label: "PE" }
+        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 150; y0: 12;   length: 32; direction: "down"; label: "PE" }
         FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 150; y0: 44;  length: 26; direction: "up" }
 
-        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 196; y0: 6;   length: 26; direction: "down" }
-
-        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 150; y0: 268; length: 34; direction: "down" }
-        FlowArrow { u: diagram.u; color: diagram.flowColor; cx: 360; y0: 256; length: 24; direction: "down" }
-
-        // ---------------- VALVES ----------------
+        //  VALVES
         Valve { u: diagram.u; color: diagram.valveColor; cx: 196; cy: 46;  label: "AGG"; labelSide: "right" }
         Valve { u: diagram.u; color: diagram.valveColor; cx: 252; cy: 70;  label: "KV";  labelSide: "top" }
 
@@ -331,21 +311,20 @@ ApplicationWindow {
         Valve { u: diagram.u; color: diagram.valveColor; cx: 394; cy: 150; label: "mPV"; labelSide: "top" }
         Valve { u: diagram.u; color: diagram.valveColor; cx: 360; cy: 205; label: "BK";  labelSide: "right" }
 
-        Valve { u: diagram.u; color: diagram.valveColor; cx: 150; cy: 243; span: 22 }
 
-        // ---------------- DOTS ----------------
+        // valve inside blue rectangle
+        Valve { u: diagram.u; color: diagram.valveColor; cx: 150; cy: 250; span: 22 }
+
+        //  DOTS
         Dot { u: diagram.u; cx: 222; cy: 180; label: "GN"; labelSide: "left" }
         Dot { u: diagram.u; cx: 394; cy: 96;  label: "PE"; labelSide: "top" }
 
-        // ---------------- OTHER LABELS ----------------
+        //  OTHER LABELS
         Tag { u: diagram.u; text: "CR";  x: 312 * diagram.u; y: 96 * diagram.u }
         Tag { u: diagram.u; text: "TR";  x: 312 * diagram.u; y: 148 * diagram.u }
         Tag { u: diagram.u; text: "TAN"; x: 384 * diagram.u; y: 162 * diagram.u }
     }
 
-    // ===============================================================
-    // DEMO CONTENT
-    // ===============================================================
     TubeDiagram {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
